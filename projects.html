@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects — Tyler Woods</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a; --surface: #111111; --border: #222;
+            --accent: #00ff87; --accent2: #00b8ff; --text: #f0f0f0; --muted: #666;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'DM Mono', monospace; overflow-x: hidden; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 60px; border-bottom: 1px solid var(--border);
+            background: rgba(10,10,10,0.9); backdrop-filter: blur(10px);
+        }
+        .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--accent); text-decoration: none; }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        .page-header { padding: 160px 60px 80px; border-bottom: 1px solid var(--border); }
+        .page-tag { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+        .page-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -2px; }
+
+        .projects-list { padding: 0; }
+
+        .project-item {
+            padding: 60px; border-bottom: 1px solid var(--border);
+            display: grid; grid-template-columns: 80px 1fr auto;
+            gap: 48px; align-items: start;
+            transition: background 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-item::before {
+            content: ''; position: absolute;
+            left: 0; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--accent2));
+            transform: scaleY(0); transform-origin: top;
+            transition: transform 0.4s;
+        }
+
+        .project-item:hover::before { transform: scaleY(1); }
+        .project-item:hover { background: rgba(255,255,255,0.01); }
+
+        .project-num {
+            font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+            color: var(--border); line-height: 1; padding-top: 4px;
+            transition: color 0.3s;
+        }
+        .project-item:hover .project-num { color: var(--accent); }
+
+        .project-info h2 {
+            font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+            margin-bottom: 16px; line-height: 1.2;
+        }
+
+        .project-info p { color: #888; font-size: 0.9rem; line-height: 1.8; margin-bottom: 24px; max-width: 600px; }
+
+        .project-details { margin-bottom: 24px; }
+        .project-details h4 { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+        .project-details p { color: #777; font-size: 0.82rem; line-height: 1.7; max-width: 600px; }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            padding: 4px 14px; border: 1px solid var(--border);
+            font-size: 0.7rem; letter-spacing: 1px; color: var(--muted); border-radius: 2px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .project-item:hover .tag { border-color: rgba(0,255,135,0.3); color: #aaa; }
+
+        .project-meta { text-align: right; white-space: nowrap; padding-top: 4px; }
+        .project-type { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+        .project-year { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+
+        .featured-badge {
+            display: inline-block; padding: 2px 10px;
+            background: rgba(0,255,135,0.1); border: 1px solid rgba(0,255,135,0.3);
+            font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent);
+            border-radius: 2px; margin-bottom: 12px;
+        }
+
+        .internship-badge {
+            display: inline-block; padding: 2px 10px;
+            background: rgba(0,184,255,0.1); border: 1px solid rgba(0,184,255,0.3);
+            font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent2);
+            border-radius: 2px; margin-bottom: 12px;
+        }
+
+        footer { padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.75rem; border-top: 1px solid var(--border); }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px 24px; } .nav-links { display: none; }
+            .page-header { padding: 120px 24px 60px; }
+            .project-item { padding: 40px 24px; grid-template-columns: 1fr; gap: 16px; }
+            .project-num { font-size: 2rem; } .project-meta { text-align: left; }
+            footer { padding: 24px; flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">TW.</a>
+    <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <p class="page-tag">// What I've built</p>
+    <h1 class="page-title">Projects</h1>
+</div>
+
+<div class="projects-list">
+
+    <!-- 01 - Internship -->
+    <div class="project-item">
+        <div class="project-num">01</div>
+        <div class="project-info">
+            <span class="internship-badge">Internship</span>
+            <h2>Seminole County Sheriff's Office</h2>
+            <p>IT Department internship focused on building automated tests for critical agency applications including the 911 call center system.</p>
+            <div class="project-details">
+                <h4>Overview</h4>
+                <p>Worked within the IT department to code and update automated tests for various law enforcement agency applications. Collaborated using Azure DevOps for project tracking and Git for version control, ensuring reliability and stability of mission-critical systems like the 911 call center and jail booking systems.</p>
+            </div>
+            <div class="tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Azure DevOps</span>
+                <span class="tag">Git</span>
+                <span class="tag">Automated Testing</span>
+                <span class="tag">QA</span>
+            </div>
+        </div>
+        <div class="project-meta">
+            <div class="project-type">Internship</div>
+            <div class="project-year">SCSO</div>
+        </div>
+    </div>
+
+    <!-- 02 - Theater Review -->
+    <div class="project-item">
+        <div class="project-num">02</div>
+        <div class="project-info">
+            <span class="featured-badge">Featured</span>
+            <h2>Theater Review Web App</h2>
+            <p>A full-featured web application where users can search for movies, write and read reviews, and manage personal watchlists.</p>
+            <div class="project-details">
+                <h4>Overview</h4>
+                <p>Built a dynamic movie review platform with user authentication, search functionality, and personalized watchlist management connected to a backend database. Users can discover films, share their opinions, and track what they want to watch next.</p>
+            </div>
+            <div class="tags">
+                <span class="tag">Web App</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">User Auth</span>
+            </div>
+        </div>
+        <div class="project-meta">
+            <div class="project-type">Web Application</div>
+            <div class="project-year">UCF</div>
+        </div>
+    </div>
+
+    <!-- 03 - Core Defender -->
+    <div class="project-item">
+        <div class="project-num">03</div>
+        <div class="project-info">
+            <span class="featured-badge">Featured</span>
+            <h2>Core Defender</h2>
+            <p>A top-down tower defense game built in Unity with custom AI-driven enemy behavior and wave-based progression systems.</p>
+            <div class="project-details">
+                <h4>Overview</h4>
+                <p>Designed and developed a tower defense game from scratch using Unity. Implemented AI programming for enemy pathfinding and decision-making, along with game mechanics including tower placement, resource management, and escalating difficulty waves.</p>
+            </div>
+            <div class="tags">
+                <span class="tag">Unity</span>
+                <span class="tag">C#</span>
+                <span class="tag">AI Programming</span>
+                <span class="tag">Game Dev</span>
+            </div>
+        </div>
+        <div class="project-meta">
+            <div class="project-type">Game Development</div>
+            <div class="project-year">UCF</div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <span>© 2026 Tyler Woods</span>
+    <span>UCF — B.S. Information Technology</span>
+</footer>
+
+</body>
+</html>
